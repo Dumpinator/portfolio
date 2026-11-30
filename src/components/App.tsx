@@ -14,8 +14,11 @@ const ParticleBackground = lazy(
 );
 
 const profileSummary = [
-  "I started in UX/UI design. I’ve spent 5+ years building web apps, including a graph explorer for BNP Paribas analysts and Curcuma, a recruiting SaaS I designed and deployed.",
-  "I use AI agents to explore codebases and draft changes. I review the diffs, run the tests and decide what ships.",
+  "I'm a product-minded full-stack engineer with 5+ years of experience building web applications with TypeScript, React and Node.js.",
+  "With a background in UX/UI design, I care as much about what I build as how I build it: understanding user needs, simplifying complex workflows and reducing friction.",
+  "My experience combines enterprise software engineering with the autonomy and ownership of building SaaS products from scratch.",
+  "For over a year, I've integrated AI agents into my daily engineering workflow, accelerating development while maintaining technical ownership, architectural consistency, security and code quality.",
+  "I enjoy building useful products, iterating quickly and making technical decisions that hold up over time.",
 ];
 
 const skillGroups = [
@@ -401,9 +404,6 @@ function App() {
                 </span>
               </p>
             ))}
-            <p className="text-sm font-semibold text-(--accent-muted)">
-              I’m looking to join a team where engineers help shape the product.
-            </p>
           </div>
 
           <section
