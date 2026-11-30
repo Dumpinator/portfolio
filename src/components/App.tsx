@@ -14,8 +14,8 @@ const ParticleBackground = lazy(
 );
 
 const profileSummary = [
-  "I’m a full-stack engineer with 5+ years of experience building enterprise web apps and SaaS products from scratch. My UX/UI background helps me simplify complex workflows.",
-  "I’ve used AI agents daily for over a year while taking responsibility for architecture, security and code quality.",
+  "I started in UX/UI design. I’ve spent 5+ years building web apps, including a graph explorer for BNP Paribas analysts and Curcuma, a recruiting SaaS I designed and deployed.",
+  "I use AI agents to explore codebases and draft changes. I review the diffs, run the tests and decide what ships.",
 ];
 
 const skillGroups = [
@@ -402,7 +402,7 @@ function App() {
               </p>
             ))}
             <p className="text-sm font-semibold text-(--accent-muted)">
-              Product thinking. Engineering discipline. AI-augmented execution.
+              I’m looking to join a team where engineers help shape the product.
             </p>
           </div>
 
