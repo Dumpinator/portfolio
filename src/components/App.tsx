@@ -3,7 +3,6 @@ import ProjectItem from "./folder/Folder";
 import { gsap } from "gsap";
 import SplitText from "./animations/SplitText.tsx";
 import FuzzyText from "./animations/FuzzyText.tsx";
-import DecryptedText from "./animations/DecryptedText.tsx";
 import StatCounter from "./StatCounter.tsx";
 import profilImage from "/profil.jpg";
 import "./App.css";
@@ -12,6 +11,32 @@ import { useIsMobile } from "../hooks/useIsMobile";
 const ParticleBackground = lazy(
   () => import("./particulesBackground/ParticleBackground.tsx"),
 );
+
+const profileSummary = [
+  "I'm a product-minded full-stack engineer with 5+ years of experience building web applications with TypeScript, React and Node.js.",
+  "With a background in UX/UI design, I care as much about what I build as how I build it: understanding user needs, simplifying complex workflows and reducing friction.",
+  "My experience combines enterprise software engineering with the autonomy and ownership of building SaaS products from scratch.",
+  "For over a year, I've integrated AI agents into my daily engineering workflow, accelerating development while maintaining technical ownership, architectural consistency, security and code quality.",
+  "I enjoy building useful products, iterating quickly and making technical decisions that hold up over time.",
+];
+
+const skillGroups = [
+  { title: "Frontend", lines: ["TypeScript · React", "Tailwind · Radix UI"] },
+  { title: "Backend", lines: ["Node.js · Express · Hono", "REST · GraphQL"] },
+  { title: "Databases", lines: ["PostgreSQL · SQLite", "MongoDB · Redis"] },
+  {
+    title: "AI Engineering",
+    lines: ["Context Engineering", "Agentic Workflows", "Code Review · Testing"],
+  },
+  {
+    title: "Product",
+    lines: ["UX/UI · User Flows", "Product Thinking", "Rapid Iteration"],
+  },
+  {
+    title: "Software Engineering",
+    lines: ["Modular Architecture", "Security · CI/CD", "SaaS Architecture"],
+  },
+];
 
 const projects = [
   {
@@ -275,11 +300,15 @@ function App() {
 
   return (
     <div
-      className={`flex flex-col md:flex-row min-h-[100vh] w-full ${darkMode ? "dark-theme" : "light-theme"}`}
+      className={`flex flex-col md:flex-row min-h-screen w-full md:h-screen md:overflow-hidden ${darkMode ? "dark-theme" : "light-theme"}`}
     >
-      <div className="w-full md:w-1/2 min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="flex flex-col w-full max-w-md px-4 sm:px-6 py-8 space-y-6">
-          <div className="flex flex-col items-center sm:flex-row sm:items-stretch mb-8">
+      <section
+        aria-label="Profile"
+        tabIndex={isMobile ? undefined : 0}
+        className="w-full min-w-0 md:w-1/2 md:overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent)"
+      >
+        <div className="flex min-h-full flex-col justify-center w-full max-w-md lg:max-w-lg mx-auto px-4 sm:px-6 py-8 md:pb-24 space-y-6">
+          <div className="flex flex-col items-center sm:flex-row sm:items-center">
             <div className="flex flex-col items-center sm:items-start mr-4">
               <div
                 className="rounded-full overflow-hidden w-28 h-28 border-2 shadow-lg flex-shrink-0 mb-4 sm:mb-0"
@@ -339,151 +368,59 @@ function App() {
                   />
                 </h1>
               </div>
-              <div className="flex flex-col gap-1 items-center sm:items-start">
-                <FuzzyText baseIntensity={0.1} fontSize="1.8rem">
-                  FULLSTACK JS
-                </FuzzyText>
-                <FuzzyText baseIntensity={0.1} fontSize="1rem" color="white">
-                  NODE • REACT • AI-AUGMENTED
-                </FuzzyText>
-              </div>
             </div>
           </div>
 
-          <div className="text-base mb-6 opacity-75 max-w-md mx-auto sm:mx-0 text-left space-y-3">
-            <p>
-              <DecryptedText
-                text="Product-minded full-stack engineer and SaaS builder focused on turning ideas into production-ready products."
-                duration={2000}
-                direction="left-to-right"
-              />
+          <div className="flex flex-col items-center gap-1 text-center sm:items-start sm:text-left">
+            <h2 className="sr-only">Fullstack Engineer</h2>
+            <div
+              aria-hidden="true"
+              className="w-full flex justify-center sm:justify-start [&>canvas]:max-w-full [&>canvas]:h-auto"
+            >
+              <FuzzyText baseIntensity={0.1} fontSize="1.8rem">
+                FULLSTACK ENGINEER
+              </FuzzyText>
+            </div>
+            <p className="text-sm font-bold tracking-wide text-(--text-strong)">
+              TYPESCRIPT · REACT · NODE.JS
             </p>
-            <p>
-              <DecryptedText
-                text="For 5+ years, I've been designing and shipping end-to-end web applications with React, Node.js and TypeScript — working across product, architecture, UX and performance."
-                duration={2000}
-                direction="left-to-right"
-              />
-            </p>
-            <p>
-              <DecryptedText
-                text="Over the past year, AI has become part of my daily engineering workflow: exploring codebases, planning features, implementing, refactoring, testing and documenting."
-                duration={2000}
-                direction="left-to-right"
-              />
-            </p>
-            <p>
-              <DecryptedText
-                text="What interests me most isn't generating more code — it's learning how to build better software with AI while keeping technical ownership, quality and maintainability."
-                duration={2000}
-                direction="left-to-right"
-              />
-            </p>
-            {/* <div className="space-y-1 pt-1">
-              <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--accent-muted)" }}>
-                <DecryptedText text="Core focus" duration={1500} direction="left-to-right" />
-              </p>
-              <p>
-                <DecryptedText
-                  text="▹ SaaS & product architecture (multi-tenant systems, scalable backends)"
-                  duration={2000}
-                  direction="left-to-right"
-                />
-              </p>
-              <p>
-                <DecryptedText
-                  text="▹ API design and backend engineering (Node.js / TypeScript)"
-                  duration={2000}
-                  direction="left-to-right"
-                />
-              </p>
-              <p>
-                <DecryptedText
-                  text="▹ React-based frontend development"
-                  duration={2000}
-                  direction="left-to-right"
-                />
-              </p>
-              <p>
-                <DecryptedText
-                  text="▹ Shipping production systems end-to-end"
-                  duration={2000}
-                  direction="left-to-right"
-                />
-              </p>
-            </div> */}
+            <p className="text-sm">Product-minded · AI-augmented</p>
           </div>
 
-          <div className="mb-6 max-w-md mx-auto sm:mx-0">
-            <div className="grid grid-cols-2 gap-x-8 gap-y-4 text-sm opacity-75">
-              <div>
-                <p
-                  className="text-xs font-semibold mb-1 tracking-widest uppercase"
-                  style={{ color: "var(--accent-muted)" }}
-                >
-                  FRONTEND
-                </p>
-                <p>
-                  <DecryptedText
-                    text="React · TypeScript · Tailwind · Radix-UI"
-                    duration={2500}
-                    direction="left-to-right"
-                  />
-                </p>
-              </div>
-              <div>
-                <p
-                  className="text-xs font-semibold mb-1 tracking-widest uppercase"
-                  style={{ color: "var(--accent-muted)" }}
-                >
-                  BACKEND
-                </p>
-                <p>
-                  <DecryptedText
-                    text="Node.js · Express / Hono · REST · GraphQL"
-                    duration={2500}
-                    direction="left-to-right"
-                  />
-                </p>
-              </div>
-              <div>
-                <p
-                  className="text-xs font-semibold mb-1 tracking-widest uppercase"
-                  style={{ color: "var(--accent-muted)" }}
-                >
-                  DATABASES
-                </p>
-                <p>
-                  <DecryptedText
-                    text="PostgreSQL · SQLite · MongoDB · Redis"
-                    duration={2500}
-                    direction="left-to-right"
-                  />
-                </p>
-              </div>
-              <div>
-                <p
-                  className="text-xs font-semibold mb-1 tracking-widest uppercase"
-                  style={{ color: "var(--accent-muted)" }}
-                >
-                  AI-AUGMENTED
-                </p>
-                <p>
-                  <DecryptedText
-                    text="Context Engineering · Agentic Workflows · Testing & review"
-                    duration={2500}
-                    direction="left-to-right"
-                  />
-                </p>
-              </div>
-            </div>
+          <div className="space-y-3 text-base text-(--text)">
+            {profileSummary.map((paragraph) => (
+              <p key={paragraph} className="font-mono">
+                {paragraph}
+              </p>
+            ))}
+            <p className="text-sm font-semibold text-(--accent-muted)">
+              Product thinking. Engineering discipline. AI-augmented execution.
+            </p>
           </div>
+
+          <section
+            aria-label="Skills"
+            className="grid grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-4 text-sm"
+          >
+            {skillGroups.map(({ title, lines }) => (
+              <div key={title} className="min-w-0">
+                <h3 className="text-xs font-semibold mb-1 tracking-widest uppercase text-(--accent-muted)">
+                  {title}
+                </h3>
+                <ul className="font-mono">
+                  {lines.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
 
           <div className="flex w-full max-w-md gap-6 sm:gap-8 mx-auto sm:mx-0">
             <StatCounter
               target={5}
               suffix="+"
-              label="Experience"
+              label="Years of experience"
               decryptDelay={1500}
             />
             <StatCounter
@@ -495,12 +432,12 @@ function App() {
             <StatCounter
               target={1}
               suffix="+"
-              label="AI-Augmented"
+              label="Years with AI agents"
               decryptDelay={2300}
             />
           </div>
         </div>
-      </div>
+      </section>
 
       <div className="w-full md:w-1/2 relative md:h-screen">
         {isMobile ? (
