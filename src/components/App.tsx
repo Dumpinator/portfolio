@@ -3,6 +3,7 @@ import ProjectItem from "./folder/Folder";
 import { gsap } from "gsap";
 import SplitText from "./animations/SplitText.tsx";
 import FuzzyText from "./animations/FuzzyText.tsx";
+import DecryptedText from "./animations/DecryptedText.tsx";
 import StatCounter from "./StatCounter.tsx";
 import profilImage from "/profil.jpg";
 import "./App.css";
@@ -13,11 +14,8 @@ const ParticleBackground = lazy(
 );
 
 const profileSummary = [
-  "I'm a product-minded full-stack engineer with 5+ years of experience building web applications with TypeScript, React and Node.js.",
-  "With a background in UX/UI design, I care as much about what I build as how I build it: understanding user needs, simplifying complex workflows and reducing friction.",
-  "My experience combines enterprise software engineering with the autonomy and ownership of building SaaS products from scratch.",
-  "For over a year, I've integrated AI agents into my daily engineering workflow, accelerating development while maintaining technical ownership, architectural consistency, security and code quality.",
-  "I enjoy building useful products, iterating quickly and making technical decisions that hold up over time.",
+  "I’m a full-stack engineer with 5+ years of experience building enterprise web apps and SaaS products from scratch. My UX/UI background helps me simplify complex workflows.",
+  "I’ve used AI agents daily for over a year while taking responsibility for architecture, security and code quality.",
 ];
 
 const skillGroups = [
@@ -305,13 +303,13 @@ function App() {
       <section
         aria-label="Profile"
         tabIndex={isMobile ? undefined : 0}
-        className="w-full min-w-0 md:w-1/2 md:overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent)"
+        className="profile-panel w-full min-w-0 md:w-1/2 md:overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent)"
       >
-        <div className="flex min-h-full flex-col justify-center w-full max-w-md lg:max-w-lg mx-auto px-4 sm:px-6 py-8 md:pb-24 space-y-6">
-          <div className="flex flex-col items-center sm:flex-row sm:items-center">
-            <div className="flex flex-col items-center sm:items-start mr-4">
+        <div className="@container flex min-h-full flex-col justify-center w-full max-w-xl mx-auto px-4 sm:px-6 py-6 md:pb-16 gap-3">
+          <div className="flex flex-col items-center gap-4 @min-[28rem]:flex-row">
+            <div className="flex shrink-0 flex-col items-center">
               <div
-                className="rounded-full overflow-hidden w-28 h-28 border-2 shadow-lg flex-shrink-0 mb-4 sm:mb-0"
+                className="rounded-full overflow-hidden w-28 h-28 border-2 shadow-lg"
                 style={{ borderColor: "var(--img-border)" }}
               >
                 <img
@@ -329,9 +327,9 @@ function App() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center sm:items-start sm:justify-between text-center sm:text-left">
-              <div>
-                <h1 className="text-2xl font-bold tracking-tighter pl-2">
+            <div className="flex min-w-0 max-w-full flex-col gap-2 text-center @min-[28rem]:text-left">
+              <div className="@min-[28rem]:pl-2.5">
+                <h1 className="text-2xl font-bold tracking-tighter">
                   <SplitText
                     text="JONATHAN"
                     delay={100}
@@ -349,7 +347,7 @@ function App() {
                     className="text-accent"
                   />
                 </h1>
-                <h1 className="text-2xl font-bold tracking-tighter pl-2">
+                <h1 className="text-2xl font-bold tracking-tighter">
                   <SplitText
                     text="DE BOISVILLIERS"
                     delay={200}
@@ -368,29 +366,39 @@ function App() {
                   />
                 </h1>
               </div>
+
+              <div className="flex flex-col gap-1">
+                <h2 className="sr-only">Fullstack Engineer</h2>
+                <p className="sr-only">TypeScript · React · Node.js</p>
+                <div
+                  aria-hidden="true"
+                  className="flex flex-col items-center gap-1 @min-[28rem]:items-start [&>canvas]:max-w-full [&>canvas]:h-auto"
+                >
+                  <FuzzyText baseIntensity={0.1} fontSize="1.8rem">
+                    FULLSTACK ENGINEER
+                  </FuzzyText>
+                  <FuzzyText baseIntensity={0.1} fontSize="1rem" color="white">
+                    TYPESCRIPT · REACT · NODE.JS
+                  </FuzzyText>
+                </div>
+                <p className="text-sm @min-[28rem]:pl-2.5">
+                  Product-minded · AI-augmented
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-1 text-center sm:items-start sm:text-left">
-            <h2 className="sr-only">Fullstack Engineer</h2>
-            <div
-              aria-hidden="true"
-              className="w-full flex justify-center sm:justify-start [&>canvas]:max-w-full [&>canvas]:h-auto"
-            >
-              <FuzzyText baseIntensity={0.1} fontSize="1.8rem">
-                FULLSTACK ENGINEER
-              </FuzzyText>
-            </div>
-            <p className="text-sm font-bold tracking-wide text-(--text-strong)">
-              TYPESCRIPT · REACT · NODE.JS
-            </p>
-            <p className="text-sm">Product-minded · AI-augmented</p>
-          </div>
-
-          <div className="space-y-3 text-base text-(--text)">
+          <div className="space-y-2 text-base/5.5 text-(--text)">
             {profileSummary.map((paragraph) => (
               <p key={paragraph} className="font-mono">
-                {paragraph}
+                <span className="sr-only">{paragraph}</span>
+                <span aria-hidden="true">
+                  <DecryptedText
+                    text={paragraph}
+                    duration={2000}
+                    direction="left-to-right"
+                  />
+                </span>
               </p>
             ))}
             <p className="text-sm font-semibold text-(--accent-muted)">
@@ -400,7 +408,7 @@ function App() {
 
           <section
             aria-label="Skills"
-            className="grid grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-4 text-sm"
+            className="grid grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-2 text-sm/4.5"
           >
             {skillGroups.map(({ title, lines }) => (
               <div key={title} className="min-w-0">
@@ -409,14 +417,23 @@ function App() {
                 </h3>
                 <ul className="font-mono">
                   {lines.map((line) => (
-                    <li key={line}>{line}</li>
+                    <li key={line}>
+                      <span className="sr-only">{line}</span>
+                      <span aria-hidden="true">
+                        <DecryptedText
+                          text={line}
+                          duration={2500}
+                          direction="left-to-right"
+                        />
+                      </span>
+                    </li>
                   ))}
                 </ul>
               </div>
             ))}
           </section>
 
-          <div className="flex w-full max-w-md gap-6 sm:gap-8 mx-auto sm:mx-0">
+          <div className="flex w-full gap-4">
             <StatCounter
               target={5}
               suffix="+"
@@ -432,7 +449,7 @@ function App() {
             <StatCounter
               target={1}
               suffix="+"
-              label="Years with AI agents"
+              label="Years with AI"
               decryptDelay={2300}
             />
           </div>

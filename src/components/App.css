@@ -27,6 +27,14 @@ body.light-theme, .light-theme {
   color: var(--text-muted);
 }
 
+.profile-panel {
+  scrollbar-width: none;
+}
+
+.profile-panel::-webkit-scrollbar {
+  display: none;
+}
+
 .project-item {
   margin-bottom: 6rem;
   cursor: pointer;
