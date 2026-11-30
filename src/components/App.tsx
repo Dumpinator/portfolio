@@ -9,145 +9,24 @@ import profilImage from "/profil.jpg";
 import "./App.css";
 import SocialIcons from "./socialIcons/SocialIcons.tsx";
 import { useIsMobile } from "../hooks/useIsMobile";
+import { portfolioCopy, projectEntries, type Language } from "../content";
+import LanguageToggle from "./LanguageToggle";
 const ParticleBackground = lazy(
   () => import("./particulesBackground/ParticleBackground.tsx"),
 );
 
-const profileSummary = [
-  "I'm a product-minded full-stack engineer with 5+ years of experience building web applications with TypeScript, React and Node.js.",
-  "With a background in UX/UI design, I care as much about what I build as how I build it: understanding user needs, simplifying complex workflows and reducing friction.",
-  "My experience combines enterprise software engineering with the autonomy and ownership of building SaaS products from scratch.",
-  "For over a year, I've integrated AI agents into my daily engineering workflow, accelerating development while maintaining technical ownership, architectural consistency, security and code quality.",
-  "I enjoy building useful products, iterating quickly and making technical decisions that hold up over time.",
-];
+const languageKey = "portfolio-language";
 
-const skillGroups = [
-  { title: "Frontend", lines: ["TypeScript · React", "Tailwind · Radix UI"] },
-  { title: "Backend", lines: ["Node.js · Express · Hono", "REST · GraphQL"] },
-  { title: "Databases", lines: ["PostgreSQL · SQLite", "MongoDB · Redis"] },
-  {
-    title: "AI Engineering",
-    lines: ["Context Engineering", "Agentic Workflows", "Code Review · Testing"],
-  },
-  {
-    title: "Product",
-    lines: ["UX/UI · User Flows", "Product Thinking", "Rapid Iteration"],
-  },
-  {
-    title: "Software Engineering",
-    lines: ["Modular Architecture", "Security · CI/CD", "SaaS Architecture"],
-  },
-];
-
-const projects = [
-  {
-    id: 1,
-    title: ["Curcuma"],
-    date: "Juil 2025 - Dec 2025",
-    duration: "6 mois",
-    company: "Startup",
-    info: "Centralizes your talent, optimizes your matching, and accelerates your placements.",
-    stack: ["React", "TypeScript", "Bun", "SQLite", "Tailwind", "Nginx"],
-    link: "https://beta.curcuma.ovh/",
-    highlights: [
-      "Designed and built the full product from scratch, solo",
-      "Built a REST API with Bun + Hono and a SQLite database",
-      "Deployed on a VPS with Nginx, SSL and automated backups",
-      "Implemented matching algorithm between candidates and job offers",
-    ],
-  },
-  {
-    id: 2,
-    title: ["FASST"],
-    date: "Oct 2024 - Mars 2025",
-    duration: "6 mois",
-    company: "Capgemini",
-    info: "Sales path and Dashboard for AMUNDI distributors",
-    stack: [
-      "React",
-      "Node",
-      "GraphQL",
-      "Ramda",
-      "Tailwind",
-      "Radix-UI",
-      "GitLab",
-    ],
-    link: "https://fasst.io/",
-    highlights: [
-      "Lead frontend development for a major financial client (AMUNDI)",
-      "Built complex GraphQL data flows with Ramda for functional transformations",
-      "Focused on accessibility and performance optimizations with Radix-UI and custom hooks",
-      "Building a sales path and dashboard used by distributors",
-    ],
-  },
-  {
-    id: 3,
-    title: ["PATHFINDER"],
-    date: "Jun - Nov 2024",
-    duration: "6 mois",
-    company: "BNP Paribas",
-    info: "Graph Visualization Tool for BNP Paribas",
-    stack: [
-      "React",
-      "React Router",
-      "D3.JS",
-      "TypeScript",
-      "Vite",
-      "Zustand",
-      "GitLab",
-    ],
-    link: "",
-    highlights: [
-      "Built an interactive graph visualization tool used by BNP Paribas analysts",
-      "Integrated D3.js for dynamic force-directed graph rendering",
-      "Managed complex client-side state with Zustand",
-      "Migrated the project from CRA to Vite + React v19, added TypeScript and good development practices",
-    ],
-  },
-  {
-    id: 4,
-    title: ["LOAD AO"],
-    date: "Oct 2023 - Fev 2025",
-    duration: "1 an 5 mois",
-    company: "Sogeti",
-    info: "Tool Managment for Sogeti",
-    stack: [
-      "React",
-      "TypeScript",
-      "MUI",
-      "TanStack",
-      "Puppeteer",
-      "Node",
-      "AzureDevOps",
-    ],
-    link: "",
-    highlights: [
-      "Built an internal tool to mesure and optimize the time spent by consultants on AO (Appel d'Offres) processes",
-      "Developed a Node.js scraping pipeline with Puppeteer",
-      "Integrated TanStack Query for server state management",
-      "Deployed and maintained via Azure DevOps CI/CD pipeline",
-    ],
-  },
-  {
-    id: 5,
-    title: ["ABLA"],
-    date: " Mar 2023 - Dec 2024",
-    duration: "1 an 10 mois",
-    company: "Startup",
-    info: "AI transcription for UX Repository",
-    stack: ["React", "React-DnD", "Chart.JS", "Chakra-UI", "GitHub"],
-    link: "",
-    highlights: [
-      "Built a UX research repository with AI-powered transcription",
-      "Implemented drag-and-drop interview organization with React-DnD",
-      "Created data visualization dashboards with Chart.js",
-      "Integrated a third-party AI transcription API and structured the output",
-      "Migrated the codebase to Vite and added TypeScript for better maintainability",
-    ],
-  },
-];
+function readLanguage(): Language {
+  try {
+    return localStorage.getItem(languageKey) === "fr" ? "fr" : "en";
+  } catch {
+    return "en";
+  }
+}
 
 function App() {
+  const [language, setLanguage] = useState<Language>(readLanguage);
   const [darkMode, setDarkMode] = useState(false);
   const [activeProjectId, setActiveProjectId] = useState<number | null>(null);
   const [showFocusIndicator, setShowFocusIndicator] = useState(false);
@@ -159,6 +38,25 @@ function App() {
   const scrollLockRef = useRef(false);
   const activeProjectIdRef = useRef<number | null>(null);
   const scrollFrameRef = useRef<number | null>(null);
+
+  const copy = portfolioCopy[language];
+  const projects = projectEntries.map(({ copy: projectCopy, ...project }) => ({
+    ...project,
+    ...projectCopy[language],
+  }));
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = copy.documentTitle;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", copy.description);
+    try {
+      localStorage.setItem(languageKey, language);
+    } catch {
+      // Language switching still works when storage is unavailable.
+    }
+  }, [language, copy.documentTitle, copy.description]);
 
   useEffect(() => {
     document.body.className = darkMode ? "dark-theme" : "light-theme";
@@ -304,12 +202,12 @@ function App() {
       className={`flex flex-col md:flex-row min-h-screen w-full md:h-screen md:overflow-hidden ${darkMode ? "dark-theme" : "light-theme"}`}
     >
       <section
-        aria-label="Profile"
+        aria-label={copy.profile}
         tabIndex={isMobile ? undefined : 0}
-        className="profile-panel w-full min-w-0 md:w-1/2 md:overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent)"
+        className="profile-panel w-full min-w-0 md:mb-[4.25rem] md:w-1/2 md:overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent)"
       >
-        <div className="@container flex min-h-full flex-col justify-center w-full max-w-xl mx-auto px-4 sm:px-6 py-6 md:pb-16 gap-3">
-          <div className="flex flex-col items-center gap-4 @min-[28rem]:flex-row">
+        <div className="@container flex min-h-full flex-col justify-center w-full max-w-xl mx-auto px-4 sm:px-6 py-6 md:pb-4 gap-3">
+          <div className="relative flex flex-col items-center gap-4 @min-[28rem]:flex-row">
             <div className="flex shrink-0 flex-col items-center">
               <div
                 className="rounded-full overflow-hidden w-28 h-28 border-2 shadow-lg"
@@ -326,7 +224,7 @@ function App() {
                 />
               </div>
               <div className="w-full flex items-center justify-center mt-2">
-                <SocialIcons />
+                <SocialIcons language={language} />
               </div>
             </div>
 
@@ -371,28 +269,29 @@ function App() {
               </div>
 
               <div className="flex flex-col gap-1">
-                <h2 className="sr-only">Fullstack Engineer</h2>
+                <h2 className="sr-only">{copy.role}</h2>
                 <p className="sr-only">TypeScript · React · Node.js</p>
                 <div
                   aria-hidden="true"
                   className="flex flex-col items-center gap-1 @min-[28rem]:items-start [&>canvas]:max-w-full [&>canvas]:h-auto"
                 >
                   <FuzzyText baseIntensity={0.1} fontSize="1.8rem">
-                    FULLSTACK ENGINEER
+                    {copy.role.toUpperCase()}
                   </FuzzyText>
                   <FuzzyText baseIntensity={0.1} fontSize="1rem" color="white">
                     TYPESCRIPT · REACT · NODE.JS
                   </FuzzyText>
                 </div>
                 <p className="text-sm @min-[28rem]:pl-2.5">
-                  Product-minded · AI-augmented
+                  {copy.positioning}
                 </p>
               </div>
             </div>
+            <LanguageToggle language={language} onChange={setLanguage} />
           </div>
 
           <div className="space-y-2 text-base/5.5 text-(--text)">
-            {profileSummary.map((paragraph) => (
+            {copy.bio.map((paragraph) => (
               <p key={paragraph} className="font-mono">
                 <span className="sr-only">{paragraph}</span>
                 <span aria-hidden="true">
@@ -407,10 +306,10 @@ function App() {
           </div>
 
           <section
-            aria-label="Skills"
+            aria-label={copy.skills}
             className="grid grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-2 text-sm/4.5"
           >
-            {skillGroups.map(({ title, lines }) => (
+            {copy.skillGroups.map(({ title, lines }) => (
               <div key={title} className="min-w-0">
                 <h3 className="text-xs font-semibold mb-1 tracking-widest uppercase text-(--accent-muted)">
                   {title}
@@ -437,19 +336,19 @@ function App() {
             <StatCounter
               target={5}
               suffix="+"
-              label="Years of experience"
+              label={copy.statLabels[0]}
               decryptDelay={1500}
             />
             <StatCounter
               target={12}
               suffix="+"
-              label="Projects"
+              label={copy.statLabels[1]}
               decryptDelay={1900}
             />
             <StatCounter
               target={1}
               suffix="+"
-              label="Years with AI"
+              label={copy.statLabels[2]}
               decryptDelay={2300}
             />
           </div>
@@ -463,6 +362,7 @@ function App() {
               <ProjectItem
                 key={project.id}
                 project={project}
+                language={language}
                 isActive={project.id === activeProjectId}
                 onClick={() => setActiveProjectId(Number(project.id))}
               />
@@ -503,6 +403,7 @@ function App() {
                 <ProjectItem
                   key={project.id}
                   project={project}
+                  language={language}
                   isActive={project.id === activeProjectId}
                   onClick={() => scrollToProject(Number(project.id))}
                 />

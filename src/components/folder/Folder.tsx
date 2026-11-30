@@ -4,23 +4,11 @@ import gsap from "gsap";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import DecryptedText from "../animations/DecryptedText";
 import ProjectModal from "./ProjectModal";
-
-type Project = {
-  id: string | number;
-  title: string[];
-  date: string;
-  stack: string[];
-  info: string;
-  link?: string;
-  company?: string;
-  highlights?: string[];
-  image?: string;
-  details?: string;
-  duration?: string;
-};
+import type { Language, Project } from "../../content";
 
 type ProjectProps = {
   project: Project;
+  language: Language;
   isActive: boolean;
   onClick: (event: React.MouseEvent<HTMLDivElement>) => void;
   scrollContainerRef?: React.RefObject<HTMLDivElement>;
@@ -30,6 +18,7 @@ type ProjectProps = {
 
 const ProjectItem: React.FC<ProjectProps> = ({
   project,
+  language,
   isActive,
   onClick,
 }) => {
@@ -146,7 +135,7 @@ const ProjectItem: React.FC<ProjectProps> = ({
           ))}
         </ul>
       </div>
-      <div className="mt-2 h-16">
+      <div className="mt-2 min-h-16">
         <p
           className="transition-opacity duration-300 ease-out"
           style={{ opacity: isActive ? 1 : 0 }}
@@ -164,6 +153,7 @@ const ProjectItem: React.FC<ProjectProps> = ({
       {isModalOpen && (
         <ProjectModal
           project={project}
+          language={language}
           onClose={() => {
             setShowModal(false);
           }}

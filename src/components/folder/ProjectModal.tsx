@@ -1,28 +1,17 @@
 import React, { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import "../../index.css";
-
-type Project = {
-  id: string | number;
-  title: string[];
-  date: string;
-  stack: string[];
-  info: string;
-  link?: string;
-  company?: string;
-  highlights?: string[];
-  image?: string;
-  details?: string;
-  duration?: string;
-};
+import { portfolioCopy, type Language, type Project } from "../../content";
 
 type ProjectModalProps = {
   project: Project;
+  language: Language;
   onClose: () => void;
 };
 
-const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+const ProjectModal: React.FC<ProjectModalProps> = ({ project, language, onClose }) => {
   const modalRef = useRef<HTMLDivElement>(null);
+  const copy = portfolioCopy[language];
 
   useEffect(() => {
     const timeout = requestAnimationFrame(() => {
@@ -63,7 +52,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
               alt={project.title.join(" ")}
               className="modal-image"
             />
-            <button className="modal-close-btn" onClick={(e) => { e.stopPropagation(); handleClose(); }}>
+            <button type="button" aria-label={copy.closeProject} className="modal-close-btn" onClick={(e) => { e.stopPropagation(); handleClose(); }}>
               ✕
             </button>
           </div>
@@ -74,7 +63,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                 {project.title.join(" ")}
               </span>
             </div>
-            <button className="modal-close-btn" onClick={(e) => { e.stopPropagation(); handleClose(); }}>
+            <button type="button" aria-label={copy.closeProject} className="modal-close-btn" onClick={(e) => { e.stopPropagation(); handleClose(); }}>
               ✕
             </button>
           </div>
@@ -114,7 +103,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
               rel="noopener noreferrer"
               className="modal-link"
             >
-              View project →
+              {copy.viewProject} →
             </a>
           )}
         </div>
