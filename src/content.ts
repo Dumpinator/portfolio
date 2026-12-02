@@ -61,10 +61,11 @@ export const portfolioCopy: Record<Language, PortfolioCopy> = {
     viewProject: "Voir le projet",
     statLabels: ["Années d’expérience", "Projets", "Années avec l’IA"],
     bio: [
-      "Je viens du design UX/UI. Depuis plus de cinq ans, je développe des applications web de l’interface à l’API, avec TypeScript, React et Node.js.",
-      "Mon réflexe de designer, c’est de partir du travail à accomplir. Pour BNP Paribas, j’ai développé une interface qui permet aux analystes d’explorer leurs données sous forme de graphes interactifs.",
-      "J’ai piloté le développement frontend du parcours de vente des distributeurs d’Amundi. J’ai aussi construit seul Curcuma, un SaaS de recrutement, en prenant en charge le design, l’interface, l’API, le moteur qui rapproche candidats et offres, et la mise en ligne.",
-      "Depuis plus d’un an, j’utilise des agents IA au quotidien pour passer plus vite d’une piste à une version testable. Avant de livrer, je vérifie le comportement du produit, la sécurité des changements et leur intégration à l’architecture existante.",
+      "Ingénieur logiciel full-stack, je développe et mets en production des applications métier depuis plus de cinq ans, principalement avec TypeScript, React et Node.js.",
+      "Pour Amundi, j’ai piloté le développement frontend d’un parcours de vente et de son tableau de bord, et mis en place les flux de données GraphQL. Pour BNP Paribas, j’ai développé un outil d’exploration de graphes interactifs utilisé par les analystes et introduit TypeScript lors de la migration de l’application vers Vite.",
+      "Chez Sogeti, j’ai développé une chaîne de collecte de données en Node.js et assuré le déploiement et la maintenance d’un outil interne via Azure DevOps.",
+      "J’ai également conçu, développé et déployé seul Curcuma, un SaaS de recrutement. Mon passé de designer UX/UI m’a aidé à penser le parcours du recruteur dans son ensemble, de la consultation d’un profil à sa mise en relation avec une offre. J’ai développé l’interface, l’API REST et l’algorithme qui réalise ce rapprochement.",
+      "Pour que les applications puissent grandir et évoluer, je m’appuie sur une architecture modulaire, des tests automatisés et des déploiements reproductibles. J’utilise les agents IA pour explorer des pistes et accélérer l’implémentation, avec les mêmes exigences de revue de code et de sécurité que pour le reste du développement.",
     ],
     skillGroups: [
       { title: "Frontend", lines: ["TypeScript · React", "Tailwind · Radix UI"] },
