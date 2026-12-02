@@ -61,11 +61,10 @@ export const portfolioCopy: Record<Language, PortfolioCopy> = {
     viewProject: "Voir le projet",
     statLabels: ["Années d’expérience", "Projets", "Années avec l’IA"],
     bio: [
-      "Je suis ingénieur full-stack avec une approche produit. Depuis plus de cinq ans, je développe des applications web avec TypeScript, React et Node.js.",
-      "Mon parcours en design UX/UI influence autant ce que je construis que la façon dont je le construis. Je cherche à comprendre les besoins des utilisateurs, à simplifier les parcours complexes et à réduire les frictions.",
-      "J’ai travaillé sur des logiciels d’entreprise et conçu des produits SaaS de bout en bout, avec l’autonomie que cela demande.",
-      "Depuis plus d’un an, j’intègre les agents IA à mon travail quotidien pour accélérer le développement. Je garde la responsabilité des choix techniques, de la cohérence de l’architecture, de la sécurité et de la qualité du code.",
-      "J’aime construire des produits utiles, itérer vite et prendre des décisions techniques qui tiennent dans la durée.",
+      "Je viens du design UX/UI. Depuis plus de cinq ans, je développe des applications web de l’interface à l’API, avec TypeScript, React et Node.js.",
+      "Mon réflexe de designer, c’est de partir du travail à accomplir. Pour BNP Paribas, j’ai développé une interface qui permet aux analystes d’explorer leurs données sous forme de graphes interactifs.",
+      "J’ai piloté le développement frontend du parcours de vente des distributeurs d’Amundi. J’ai aussi construit seul Curcuma, un SaaS de recrutement, en prenant en charge le design, l’interface, l’API, le moteur qui rapproche candidats et offres, et la mise en ligne.",
+      "Depuis plus d’un an, j’utilise des agents IA au quotidien pour passer plus vite d’une piste à une version testable. Avant de livrer, je vérifie le comportement du produit, la sécurité des changements et leur intégration à l’architecture existante.",
     ],
     skillGroups: [
       { title: "Frontend", lines: ["TypeScript · React", "Tailwind · Radix UI"] },
