@@ -32,11 +32,10 @@ export const portfolioCopy: Record<Language, PortfolioCopy> = {
     viewProject: "View project",
     statLabels: ["Years of experience", "Projects", "Years with AI"],
     bio: [
-      "I'm a product-minded full-stack engineer with 5+ years of experience building web applications with TypeScript, React and Node.js.",
-      "With a background in UX/UI design, I care as much about what I build as how I build it: understanding user needs, simplifying complex workflows and reducing friction.",
-      "My experience combines enterprise software engineering with the autonomy and ownership of building SaaS products from scratch.",
-      "For over a year, I've integrated AI agents into my daily engineering workflow, accelerating development while maintaining technical ownership, architectural consistency, security and code quality.",
-      "I enjoy building useful products, iterating quickly and making technical decisions that hold up over time.",
+      "I'm a full-stack software engineer with more than five years of experience building and shipping business applications, primarily with TypeScript, React, and Node.js.",
+      "For Amundi, I led frontend development for a sales workflow and its dashboard, and built the GraphQL data flows. For BNP Paribas, I built an interactive graph exploration tool used by analysts and introduced TypeScript as part of the migration to Vite.",
+      "At Sogeti, I built a data collection pipeline in Node.js and deployed and maintained an internal tool using Azure DevOps.",
+      "I also designed, built, and deployed Curcuma, a recruiting SaaS product, on my own. My UX/UI design background helped me shape the recruiter's workflow, from reviewing a candidate's profile to matching it with a job opening. I built the interface, the REST API, and the matching algorithm.",
     ],
     skillGroups: [
       { title: "Frontend", lines: ["TypeScript · React", "Tailwind · Radix UI"] },
@@ -65,7 +64,6 @@ export const portfolioCopy: Record<Language, PortfolioCopy> = {
       "Pour Amundi, j’ai piloté le développement frontend d’un parcours de vente et de son tableau de bord, et mis en place les flux de données GraphQL. Pour BNP Paribas, j’ai développé un outil d’exploration de graphes interactifs utilisé par les analystes et introduit TypeScript lors de la migration de l’application vers Vite.",
       "Chez Sogeti, j’ai développé une chaîne de collecte de données en Node.js et assuré le déploiement et la maintenance d’un outil interne via Azure DevOps.",
       "J’ai également conçu, développé et déployé seul Curcuma, un SaaS de recrutement. Mon passé de designer UX/UI m’a aidé à penser le parcours du recruteur dans son ensemble, de la consultation d’un profil à sa mise en relation avec une offre. J’ai développé l’interface, l’API REST et l’algorithme qui réalise ce rapprochement.",
-      "Pour que les applications puissent grandir et évoluer, je m’appuie sur une architecture modulaire, des tests automatisés et des déploiements reproductibles. J’utilise les agents IA pour explorer des pistes et accélérer l’implémentation, avec les mêmes exigences de revue de code et de sécurité que pour le reste du développement.",
     ],
     skillGroups: [
       { title: "Frontend", lines: ["TypeScript · React", "Tailwind · Radix UI"] },
